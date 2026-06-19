@@ -17,30 +17,71 @@
 
         <h1>Registro de Não Conformidades</h1>
 
-        <div class="formulario">
+        <div class="top-grid">
 
-            <input type="text" id="local" placeholder="Local da ocorrência" required>
+            <div class="formulario">
 
-            <textarea id="descricao" placeholder="Descrição do problema" required></textarea>
+                <h2>Nova RNC</h2>
 
-            <select id="status">
-                <option>Pendente</option>
-                <option>Resolvido</option>
-            </select>
+                <input type="text" id="local" placeholder="Local da ocorrência">
 
-            <button onclick="cadastrarRNC()">
-                Cadastrar
-            </button>
+                <textarea id="descricao" placeholder="Descrição do problema"></textarea>
+
+                <select id="status">
+                    <option>Pendente</option>
+                    <option>Resolvido</option>
+                </select>
+
+                <button id="btn-cadastrar">
+    Cadastrar
+</button>
+
+            </div>
+
+            <div class="kpis">
+
+                <div class="kpi-card total">
+                    <h3>📊 Total de Registros</h3>
+                    <span id="total-rnc">0</span>
+                </div>
+
+                <div class="kpi-card pendente">
+                    <h3>⚠️ Pendentes</h3>
+                    <span id="total-pendentes">0</span>
+                </div>
+
+                <div class="kpi-card resolvido">
+                    <h3>✅ Resolvidos</h3>
+                    <span id="total-resolvidos">0</span>
+                </div>
+
+            </div>
 
         </div>
 
-        <h2>Lista de Problemas</h2>
+        <h2>Não Conformidades</h2>
 
-        <div id="lista-rnc"></div>
+        <div class="filtros">
+
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+
+                <input type="text" id="busca" placeholder="Pesquisar por local..." onkeyup="carregarRNCs()">
+            </div>
+
+            <select id="filtro-status" onchange="carregarRNCs()">
+                <option value="Todos">Todos</option>
+                <option value="Pendente">Pendentes</option>
+                <option value="Resolvido">Resolvidos</option>
+            </select>
+
+        </div>
+
+        <div id="lista-rnc" class="cards-grid"></div>
 
     </div>
-
-    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="module" src="./js/app.js"></script>
 
 </body>
 
