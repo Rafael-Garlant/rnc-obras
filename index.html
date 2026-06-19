@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RNC - Registro de Não Conformidades</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Registro de Não Conformidades</h1>
+
+        <div class="formulario">
+
+            <input type="text" id="local" placeholder="Local da ocorrência" required>
+
+            <textarea id="descricao" placeholder="Descrição do problema" required></textarea>
+
+            <select id="status">
+                <option>Pendente</option>
+                <option>Resolvido</option>
+            </select>
+
+            <button onclick="cadastrarRNC()">
+                Cadastrar
+            </button>
+
+        </div>
+
+        <h2>Lista de Problemas</h2>
+
+        <div id="lista-rnc"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
